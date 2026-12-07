@@ -49,7 +49,7 @@ Homepage = "https://github.com/szl-holdings/vsp-otel"
 Source = "https://github.com/szl-holdings/vsp-otel"
 Issues = "https://github.com/szl-holdings/vsp-otel/issues"
 Changelog = "https://github.com/szl-holdings/vsp-otel/releases"
-Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
 
 
 [tool.setuptools.packages.find]
