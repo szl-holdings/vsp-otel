@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vsp-otel"
-version = "0.1.4"
+version = "0.1.5"
 description = "Verifiable Span Provenance via OpenTelemetry — real OTLP/gRPC exporter + DSSE/Khipu span processor for the SZL mesh"
 readme = "src/vsp_otel/README.md"
 requires-python = ">=3.10"
@@ -49,6 +49,8 @@ Homepage = "https://github.com/szl-holdings/vsp-otel"
 Source = "https://github.com/szl-holdings/vsp-otel"
 Issues = "https://github.com/szl-holdings/vsp-otel/issues"
 Changelog = "https://github.com/szl-holdings/vsp-otel/releases"
+Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+
 
 [tool.setuptools.packages.find]
 where = ["src"]
