@@ -24,7 +24,7 @@
     "overrides": {
       "vite": ">=8.1.6",
       "minimatch@<11.0.1": "11.0.3",
-      "eslint>cross-spawn": "7.1.0"
+      "eslint>cross-spawn": "7.1.1"
     }
   }
 }
