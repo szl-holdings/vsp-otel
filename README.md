@@ -1,6 +1,19 @@
 [![PyPI](https://img.shields.io/pypi/v/vsp-otel)](https://pypi.org/project/vsp-otel/) [![Python](https://img.shields.io/pypi/pyversions/vsp-otel)](https://pypi.org/project/vsp-otel/) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/szl-holdings/vsp-otel/badge)](https://scorecard.dev/viewer/?uri=github.com/szl-holdings/vsp-otel) [![CI](https://github.com/szl-holdings/vsp-otel/actions/workflows/ci.yml/badge.svg)](https://github.com/szl-holdings/vsp-otel/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
+## Scope and data boundary
+
+The excerpt does not define a clinical or data boundary. Whether the repository is non-clinical, excludes patient data or PHI, or is synthetic-only is UNKNOWN.
+
 ## Quickstart
+
+## What this is NOT
+
+- The HTTP collector does not accept protobuf; it returns 415, and a default protobuf/gRPC exporter requires an appropriate bridge or the separate `src/vsp_otel` library.
+- Keyless signing is not implemented; configuration requires a downstream OTLP/HTTP JSON endpoint and an operator-managed ECDSA P-256 private key.
+- A 200 `CONFIGURED` response from `/readyz` does not prove downstream availability or deployed source identity; `/healthz` reports process liveness.
+- Aggregation does not independently establish governance-axis evidence; clients supply it, and missing, nonfinite, boolean, or out-of-range axes fail closed.
+- A receipt hash alone is not signature verification; consumers must verify the PAE signature against their configured trusted P-256 public key and recompute the subject digest.
+- The default library signer is an HMAC test signer; production use requires `VSPConfig(signer=...)`.
 
 ```bash
 pip install "vsp-otel[fastapi]" fastapi   # [fastapi] adds only the request auto-instrumentation, not FastAPI
